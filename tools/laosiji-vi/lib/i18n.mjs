@@ -7,7 +7,7 @@ export const CJK = /[぀-ヿ㐀-䶿一-鿿]/;
 // Một "cụm" = chuỗi liên tiếp ký tự CJK + dấu câu CJK/fullwidth.
 export const RUN = /[぀-ヿ㐀-䶿一-鿿][　-〿぀-ヿ㐀-䶿一-鿿！-～“”‘’…·]*/g;
 
-const COMPARE_METHODS = new Set(['test', 'includes', 'indexOf', 'lastIndexOf', 'startsWith', 'endsWith', 'match', 'matchAll', 'search', 'split', 'has', 'replace', 'replaceAll', 'some', 'every', 'find']);
+const COMPARE_METHODS = new Set(['test', 'includes', 'indexOf', 'lastIndexOf', 'startsWith', 'endsWith', 'match', 'matchAll', 'search', 'split', 'has', 'get', 'replace', 'replaceAll', 'some', 'every', 'find']);
 const SELECTOR_METHODS = new Set(['querySelector', 'querySelectorAll', 'closest', 'matches']);
 const LOG_METHODS = new Set(['debug', 'log', 'warn', 'error', 'info', 'trace']);
 
