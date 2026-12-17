@@ -1,3 +1,14 @@
 [
- [">关闭</option>", ">Tắt</option>"]
+ [
+  ">关闭</option>",
+  ">Tắt</option>"
+ ],
+ [
+  "DMM预告优先",
+  "Ưu tiên trailer DMM"
+ ],
+ [
+  "开启时优先使用DMM预告",
+  "Khi bật sẽ ưu tiên dùng trailer DMM"
+ ]
 ]

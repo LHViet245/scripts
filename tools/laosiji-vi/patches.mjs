@@ -56,9 +56,14 @@ export const PATCHES = [
     run: code => replaceExact(code, /\{id:"pan115",label:"[^"]*"\},?/, '', 1),
   },
   {
-    name: 'title-target-language',
-    why: 'Cho phép chọn ngôn ngữ đích khi dịch tiêu đề (mặc định tiếng Việt) — xem addon/10-title-language.js',
-    run: code => insertAtFunctionStart(code, 'targetLanguage', () => 'const __viLang=__laosijiViTitleLang();if(__viLang)return __viLang;'),
+    name: 'title-translate-languages',
+    why: 'Thêm Tiếng Việt (mặc định) và Tiếng Hàn vào bảng ngôn ngữ dịch tiêu đề gốc của upstream (title_translate_language)',
+    run: code => replaceExact(
+      code,
+      /\{"zh-CN":"[^"]+","zh-TW":"[^"]+",en:"English"\},([A-Za-z_$][\w$]*)="zh-CN"/,
+      '{vi:"Tiếng Việt",en:"English","zh-CN":"Tiếng Trung (Giản thể)","zh-TW":"Tiếng Trung (Phồn thể)",ko:"Tiếng Hàn"},$1="vi"',
+      1,
+    ),
   },
   {
     name: 'title-translate-message-vi',

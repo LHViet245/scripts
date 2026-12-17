@@ -1,34 +1,46 @@
-// Ngôn ngữ đích cho "Dịch tiêu đề" (chỉ có ở bản Việt hoá).
-// Bản vá title-target-language trong patches.mjs gọi __laosijiViTitleLang() ở đầu hàm targetLanguage của upstream.
-// Giá trị "auto" = giữ cách chọn ngôn ngữ của upstream (theo ngôn ngữ trang).
-function __laosijiViTitleLang() {
-  try {
-    const value = String(GM_getValue('title_translate_target_lang', 'vi') || 'vi');
-    return value === 'auto' ? '' : value;
-  } catch (_) {
-    return 'vi';
-  }
-}
-
+// Ô chọn ngôn ngữ đích cho "Dịch tiêu đề" trong bảng Cài đặt chính (đồng bộ với khoá title_translate_language của upstream 3.8.2+).
+// Bản vá title-translate-languages trong patches.mjs đã thêm "vi" (mặc định) và "ko" vào danh sách ngôn ngữ gốc của upstream.
 (() => {
-  const KEY = 'title_translate_target_lang';
+  const KEY = 'title_translate_language';
+  const LEGACY_KEY = 'title_translate_target_lang';
   const OPTIONS = [
     ['vi', 'Tiếng Việt'],
     ['en', 'English'],
     ['zh-CN', 'Tiếng Trung (Giản thể)'],
     ['zh-TW', 'Tiếng Trung (Phồn thể)'],
     ['ko', 'Tiếng Hàn'],
-    ['auto', 'Theo ngôn ngữ trang (như upstream)'],
   ];
+  const VALID = new Set(OPTIONS.map(([v]) => v));
+
+  // Di chuyển 1 lần cấu hình ngôn ngữ từ khoá cũ (bản < 3.8.2-vi) sang khoá mới của upstream.
+  try {
+    const current = String(GM_getValue(KEY, '') || '');
+    if (!VALID.has(current)) {
+      const legacy = String(GM_getValue(LEGACY_KEY, '') || '');
+      if (VALID.has(legacy)) GM_setValue(KEY, legacy);
+    }
+  } catch (_) {}
+
+  const readLang = () => {
+    try {
+      const value = String(GM_getValue(KEY, 'vi') || 'vi');
+      return VALID.has(value) ? value : 'vi';
+    } catch (_) {
+      return 'vi';
+    }
+  };
+
   const inject = () => {
     const anchor = document.querySelector('#sp-title-translate');
-    if (!anchor || document.querySelector('#sp-title-translate-lang')) return;
+    if (!anchor) return;
+    const existing = document.querySelector('#sp-title-translate-lang');
+    if (existing) return;
     const row = anchor.closest('.sp-setting-row');
     if (!row) return;
-    const current = (() => { try { return GM_getValue(KEY, 'vi') || 'vi'; } catch (_) { return 'vi'; } })();
+    const current = readLang();
     const label = document.createElement('label');
     label.className = 'sp-setting-row';
-    label.innerHTML = '<span class="sp-setting-copy"><strong>Ngôn ngữ dịch tiêu đề</strong><small>Áp dụng sau khi tải lại trang</small></span>';
+    label.innerHTML = '<span class="sp-setting-copy"><strong>Ngôn ngữ dịch tiêu đề</strong><small>Chọn ngôn ngữ đích khi dịch tiêu đề</small></span>';
     const select = document.createElement('select');
     select.className = 'sp-select';
     select.id = 'sp-title-translate-lang';
@@ -39,10 +51,17 @@ function __laosijiViTitleLang() {
       option.selected = value === current;
       select.appendChild(option);
     }
-    select.addEventListener('change', () => { try { GM_setValue(KEY, select.value); } catch (_) {} });
+    select.addEventListener('change', () => {
+      try { GM_setValue(KEY, select.value); } catch (_) {}
+      try {
+        const rt = (typeof unsafeWindow !== 'undefined' && unsafeWindow.__LAOSIJI_RUNTIME__) || window.__LAOSIJI_RUNTIME__;
+        rt?.syncTitleTranslate?.();
+      } catch (_) {}
+    });
     label.appendChild(select);
     row.insertAdjacentElement('afterend', label);
   };
+
   const start = () => {
     inject();
     new MutationObserver(inject).observe(document.documentElement, { childList: true, subtree: true });
