@@ -1,0 +1,10 @@
+[
+  ["<!-- 顶部控制栏 -->", "<!-- Thanh điều khiển trên cùng -->"],
+  ["<!-- 设置面板 -->", "<!-- Bảng cài đặt -->"],
+  ["<!-- 交互反馈覆盖层 -->", "<!-- Lớp phản hồi tương tác -->"],
+  ["<!-- 双层渲染：缩略图层（立即显示） -->", "<!-- Kết xuất hai lớp: Lớp ảnh thu nhỏ (hiển thị ngay) -->"],
+  ["<!-- 双层渲染：视频层（背后加载） -->", "<!-- Kết xuất hai lớp: Lớp video (tải ngầm) -->"],
+  ["<span>2x 倍速中</span>", "<span>Đang phát 2x</span>"],
+  ["无法加载视频,请尝试在原页面观看", "Không thể tải video, vui lòng thử xem trên trang gốc"],
+  ["title=\"静音/取消静音\"", "title=\"Tắt tiếng / Bật tiếng\""]
+]

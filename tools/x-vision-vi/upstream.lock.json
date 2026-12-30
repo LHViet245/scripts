@@ -1,0 +1,8 @@
+{
+  "ref": "upstream/main",
+  "file": "X-Vision.js",
+  "commit": "961774ec7d94625f28d3e5163790f91118a58176",
+  "commitDate": "2026-05-24T19:04:48+08:00",
+  "upstreamVersion": "2.0.6",
+  "builtVersion": "2.0.6-vi"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "x-vision-vi",
+  "private": true,
+  "type": "module",
+  "description": "Dựng X-Vision-vi.js (bản Việt hoá, giữ nguyên logic) tự động từ upstream ZiPenOk/scripts",
+  "scripts": {
+    "build": "node build.mjs",
+    "report": "node build.mjs --report-only",
+    "strict": "node build.mjs --strict",
+    "smoke": "node test/smoke.mjs"
+  }
+}

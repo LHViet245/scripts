@@ -1,0 +1,18 @@
+{
+  "upstream": {
+    "remote": "upstream",
+    "branch": "main",
+    "file": "X-Vision.js"
+  },
+  "output": "../../X-Vision-vi.js",
+  "revision": 0,
+  "header": {
+    "name": "X-Vision: Trình phát rạp phim toàn màn hình",
+    "namespace": "https://github.com/LHViet245/scripts",
+    "description": "X-Vision (bản Việt hoá) - Trình phát video toàn màn hình phong cách Apple: giữ tua nhanh 2x, tải trước thông minh, thao tác cử chỉ, hình trong hình (PiP), tự động nhớ tiến độ phát và sửa lỗi phát nền.",
+    "homepageURL": "https://github.com/LHViet245/scripts",
+    "supportURL": "https://github.com/LHViet245/scripts/issues",
+    "downloadURL": "https://raw.githubusercontent.com/LHViet245/scripts/main/X-Vision-vi.js",
+    "updateURL": "https://raw.githubusercontent.com/LHViet245/scripts/main/X-Vision-vi.js"
+  }
+}
