@@ -74,4 +74,4 @@ Nguyên tắc: **chuỗi giống nhau thì luôn dịch giống nhau**. Nếu nh
 - `config.json`: nguồn upstream, header, `revision`. Tăng `revision` khi chỉ đổi bản dịch mà upstream chưa có bản mới, khi đó phiên bản thành `x.y.z-vi.1`, … để Tampermonkey nhận cập nhật.
 - `upstream.lock.json`: commit upstream đã dùng cho lần build gần nhất.
 
-Thuật ngữ thống nhất: 鉴定记录 = Lịch sử đánh giá, 资源管理 = Quản lý tài nguyên, 屏蔽 = Chặn, 收藏 = Lưu, 观看 = Xem, 短评 = Đánh giá, 磁力 = Magnet, 番号 = Mã, 有码/无码 = Có che/Không che, 瀑布流 = Cuộn vô tận, 个人口令 = Token cá nhân, 账号中心 = Trung tâm tài khoản, 磁力星球 = StarOK.
+Thuật ngữ thống nhất: 鉴定记录 = Lịch sử đánh giá, 资源管理 = Quản lý tài nguyên, 屏蔽 = Chặn, 收藏 = Lưu, 观看 = Xem, 短评 = Đánh giá, 磁力 = Magnet, 番号 = Mã, 有码/无码 = Có che/Không che, 瀑布流 = Cuộn vô tận, 个人口令 = Token cá nhân, 账号中心 = Trung tâm tài khoản, 磁力星球 = StarOK, 迅雷 = Xunlei, 画中画 = Hình trong hình, 倍速 = Tốc độ phát.

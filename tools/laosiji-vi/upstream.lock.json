@@ -1,8 +1,8 @@
 {
   "ref": "upstream/main",
   "file": "laosiji-amane.js",
-  "commit": "79a65ebb9d580a5c649ba8aa99f47039f1826efe",
-  "commitDate": "2026-12-16T00:58:58+08:00",
-  "upstreamVersion": "3.8.2",
-  "builtVersion": "3.8.2-vi"
+  "commit": "961774ec7d94625f28d3e5163790f91118a58176",
+  "commitDate": "2026-12-28T17:38:57+08:00",
+  "upstreamVersion": "4.1.4",
+  "builtVersion": "4.1.4-vi"
 }
